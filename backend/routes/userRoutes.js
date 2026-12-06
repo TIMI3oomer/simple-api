@@ -8,7 +8,7 @@ const {
     updateUser,
     createUser,
     getUserBooks
-} = require("../controllers/userContoller");
+} = require("../controllers/userController");
 
 router.get("/", getAllUsers);
 

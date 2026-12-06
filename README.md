@@ -1,82 +1,79 @@
-# Simple API
+# 📚 Simple API — Users & Books
 
-A small full-stack project for learning how to build a backend API, connect it to a React frontend, and store related data in MongoDB.
+A small full-stack app: an **Express + MongoDB REST API** with a **React (Vite)** client that manages users and the books they own.
 
-## What This Project Covers
+![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express_5-000000?logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
 
-- Building REST APIs with Node.js, Express, and Mongoose
-- Connecting the backend to MongoDB
-- Creating React components that call API endpoints
-- Managing relationships between users and books
-- Displaying related data in the frontend
+## ✨ Features
 
-## Project Structure
+- Full CRUD for **users** and **books**
+- One-to-many relation: a user owns many books (`owner` ref + Mongoose virtual `books`)
+- `GET /users/:id/books` populates a user's library
+- React client with forms and lists that talk to the API through a Vite dev proxy
 
-- `backend/` - Express server, controllers, models, routes, and database connection
-- `forntend/` - React app built with Vite
+## 🗂️ Project structure
 
-## Data Relationship
+```
+backend/
+  config/db.js          MongoDB connection (MONGO_URI)
+  models/               User, Book (Mongoose schemas)
+  controllers/          request handlers
+  routes/               /users and /books routers
+  server.js             app entry (PORT)
+frontend/
+  src/api/              fetch helpers (client, users, books)
+  src/components/       UserForm, UserList, BookForm, BookList
+```
 
-- A user can own many books
-- Each book belongs to one user through the `owner` field
-- The `User` model also exposes a virtual `books` relationship so user books can be populated from MongoDB
+## 🚀 Getting started
 
-## Tech Stack
-
-- Backend: Node.js, Express, Mongoose
-- Frontend: React, Vite
-- Database: MongoDB
-
-## Setup
-
-### 1. Start MongoDB
-
-Make sure MongoDB is running locally on:
-
-- `mongodb://localhost:27017/simple-api`
-
-### 2. Start the backend
+**Requirements:** Node 20+, MongoDB running locally (or an Atlas URI).
 
 ```bash
+# 1) API
 cd backend
 npm install
-npm run dev
-```
+npm run dev            # http://localhost:3000
 
-The API runs on `http://localhost:3000`.
-
-### 3. Start the frontend
-
-```bash
-cd forntend
+# 2) Client (new terminal)
+cd frontend
 npm install
-npm run dev
+npm run dev            # http://localhost:5173
 ```
 
-The frontend uses Vite and proxies API requests to the backend.
+Optional environment variables for the API:
 
-## API Routes
+| Variable    | Default                                   |
+|-------------|-------------------------------------------|
+| `MONGO_URI` | `mongodb://localhost:27017/simple-api`    |
+| `PORT`      | `3000`                                    |
 
-### Users
+## 🔌 API
 
-- `GET /users` - get all users
-- `GET /users/:id` - get one user by id
-- `GET /users/:id/books` - get all books owned by a user
-- `POST /users` - create a user
-- `PUT /users/:id` - update a user
-- `DELETE /users/:id` - delete a user
+| Method | Route              | Description                 |
+|--------|--------------------|-----------------------------|
+| GET    | `/users`           | List users                  |
+| GET    | `/users/:id`       | Get one user                |
+| GET    | `/users/:id/books` | Books owned by a user       |
+| POST   | `/users`           | Create a user               |
+| PUT    | `/users/:id`       | Update a user               |
+| DELETE | `/users/:id`       | Delete a user               |
+| GET    | `/books`           | List books                  |
+| GET    | `/books/:id`       | Get one book                |
+| POST   | `/books`           | Create a book (`owner` optional) |
+| PUT    | `/books/:id`       | Update a book               |
+| DELETE | `/books/:id`       | Delete a book               |
 
-### Books
+## 🧠 What I practiced
 
-- `GET /books` - get all books
-- `GET /books/:id` - get one book by id
-- `POST /books` - create a book
-- `PUT /books/:id` - update a book
-- `DELETE /books/:id` - delete a book
+REST design, Mongoose relations and `populate`, partial updates with `$set` / `$unset`, and wiring a React client to an API.
 
-## Notes
+## 🛣️ Next steps
 
-- The frontend folder is spelled `forntend` in this project.
-- The React app talks to the backend through the Vite proxy configured for `/users` and `/books`.
-- User and book forms are designed to support creating, editing, assigning, and viewing related data.
-
+- [ ] Input validation (zod / express-validator) and consistent error responses
+- [ ] Auth (JWT) so users can only edit their own books
+- [ ] Tests with Jest + Supertest
